@@ -1,0 +1,66 @@
+# GPU-enabled Dockerfile for local video generation
+# Requires NVIDIA Container Runtime
+
+FROM nvidia/cuda:12.1.1-cudnn8-devel-ubuntu22.04
+
+# Set environment variables
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PIP_NO_CACHE_DIR=1
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    python3.11 \
+    python3.11-venv \
+    python3-pip \
+    git \
+    git-lfs \
+    ffmpeg \
+    libsm6 \
+    libxext6 \
+    libgl1-mesa-glx \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set Python 3.11 as default
+RUN update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.11 1
+
+# Create app directory
+WORKDIR /app
+
+# Copy requirements first for caching
+COPY requirements.txt requirements-local.txt ./
+
+# Install base requirements
+RUN pip install --upgrade pip && \
+    pip install -r requirements.txt
+
+# Install PyTorch with CUDA support
+RUN pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+
+# Install local generation requirements
+RUN pip install -r requirements-local.txt
+
+# Install xformers for memory efficiency
+RUN pip install xformers --index-url https://download.pytorch.org/whl/cu121
+
+# Copy application code
+COPY app/ ./app/
+COPY tests/ ./tests/
+COPY pytest.ini ./
+
+# Create directories
+RUN mkdir -p /app/storage/videos /app/models /app/data
+
+# Set cache directories for HuggingFace
+ENV HF_HOME=/app/models
+ENV TRANSFORMERS_CACHE=/app/models
+ENV DIFFUSERS_CACHE=/app/models
+
+# Expose port
+EXPOSE 8000
+
+# Default command (can be overridden)
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+

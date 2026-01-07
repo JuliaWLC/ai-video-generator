@@ -1,0 +1,34 @@
+# Local GPU video generation dependencies
+# Install in addition to base requirements.txt
+
+# Core ML frameworks (CUDA 12.1)
+torch>=2.1.0
+torchvision>=0.16.0
+torchaudio>=2.1.0
+
+# HuggingFace ecosystem
+diffusers>=0.24.0
+transformers>=4.35.0
+accelerate>=0.25.0
+safetensors>=0.4.0
+
+# HuggingFace Hub for model downloads
+huggingface-hub>=0.19.0
+
+# Image processing
+Pillow>=10.0.0
+imageio>=2.33.0
+imageio-ffmpeg>=0.4.9
+
+# Video export
+opencv-python>=4.8.0
+
+# Memory optimization
+xformers>=0.0.23
+
+# Progress tracking
+tqdm>=4.66.0
+
+# Optional: Flash attention (requires compile)
+# flash-attn>=2.3.0
+

@@ -1,0 +1,38 @@
+# API Configuration
+API_HOST=0.0.0.0
+API_PORT=8000
+DEBUG=true
+
+# Database
+DATABASE_URL=sqlite:///./data/ai_video.db
+
+# Redis (for Celery)
+REDIS_URL=redis://localhost:6379/0
+
+# Provider Settings
+DEFAULT_PROVIDER=cloud  # cloud or local
+
+# Replicate API (Cloud Provider)
+# Get your token at: https://replicate.com/account/api-tokens
+REPLICATE_API_TOKEN=r8_xxxxxxxxxxxxxxxxxxxx
+
+# HuggingFace (Local Provider)
+# Get your token at: https://huggingface.co/settings/tokens
+HUGGINGFACE_TOKEN=hf_xxxxxxxxxxxxxxxxxxxx
+LOCAL_MODEL_PATH=./models
+
+# Storage
+STORAGE_PATH=./storage/videos
+MAX_VIDEO_SIZE_MB=500
+
+# Video Generation Defaults
+DEFAULT_VIDEO_DURATION=4
+DEFAULT_VIDEO_WIDTH=1024
+DEFAULT_VIDEO_HEIGHT=576
+DEFAULT_VIDEO_FPS=8
+DEFAULT_NUM_FRAMES=25
+
+# Local GPU Settings (only for local provider)
+CUDA_VISIBLE_DEVICES=0
+TORCH_DTYPE=float16
+
